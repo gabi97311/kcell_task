@@ -1,0 +1,63 @@
+# --- Окружение и секреты ---
+.env
+.env.*
+!.env.example
+certs/
+*.pem
+*.key
+
+# --- Виртуальное окружение ---
+venv/
+.venv/
+env/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+.python-version
+
+# --- Тесты, линтеры, типы ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# --- Локальная БД и данные ---
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+postgres_data/
+
+# --- Сгенерированные файлы ---
+# PDF из экспериментов, но не примеры из samples/
+*.pdf
+!samples/**/*.pdf
+out/
+output/
+tmp/
+
+# --- Логи ---
+*.log
+logs/
+
+# --- Docker (локальные переопределения) ---
+docker-compose.override.yml
+
+# --- IDE и ОС ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+test.py
