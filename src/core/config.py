@@ -13,7 +13,7 @@ class AuthJWT(BaseModel):
     private_key_path: Path = BASE_DIR / "certs" / "private_key.pem"
     public_key_path: Path = BASE_DIR / "certs" / "public_key.pem"
     algorithm: str = "ES256"
-    access_token_expire_mins: int = Field(default=15, gt=0)
+    access_token_expire_mins: int = Field(default=60, gt=0)
     refresh_token_expire_days: int = Field(default=30, gt=0)
 
 
@@ -23,8 +23,9 @@ class AdminSeed(BaseModel):
 
 
 class RenderSettings(BaseModel):
-    fonts_dir: Path = BASE_DIR / "app" / "rendering" / "fonts"
+    fonts_dir: Path = BASE_DIR / "src" / "fonts"
     templates_seed_dir: Path = BASE_DIR / "templates_seed"
+    public_frontend_url: str = "http://127.0.0.1:3000"
     max_tags_per_request: int = Field(default=5000, gt=0)  # защита от огромных PDF
     max_copies_per_item: int = Field(default=500, gt=0)
 

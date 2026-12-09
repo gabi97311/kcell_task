@@ -1,0 +1,129 @@
+{
+  "name": "Activ Стандарт 64×92",
+  "description": "Вертикальный витринный ценник (9 штук на лист A4)",
+  "width_mm": 64,
+  "height_mm": 92,
+  "margin_mm": 6,
+  "gap_mm": 3,
+  "background_color": "#FFFFFF",
+  "border_color": "#111827",
+  "elements": [
+    {
+      "type": "rect",
+      "x_mm": 0,
+      "y_mm": 0,
+      "width_mm": 64,
+      "height_mm": 12,
+      "fill_color": "#652D86"
+    },
+    {
+      "type": "text",
+      "x_mm": 3,
+      "y_mm": 3,
+      "width_mm": 34,
+      "height_mm": 7,
+      "template": "ACTIV / KCELL",
+      "font_size": 8,
+      "color": "#FFFFFF",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "type": "text",
+      "x_mm": 35,
+      "y_mm": 3,
+      "width_mm": 26,
+      "height_mm": 7,
+      "template": "{tariff_name}",
+      "font_size": 7,
+      "color": "#F3E8FF",
+      "align": "right"
+    },
+    {
+      "type": "text",
+      "x_mm": 4,
+      "y_mm": 15,
+      "width_mm": 56,
+      "height_mm": 15,
+      "template": "{name}",
+      "font_size": 9.5,
+      "color": "#111827",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "type": "rect",
+      "x_mm": 4,
+      "y_mm": 31,
+      "width_mm": 56,
+      "height_mm": 15,
+      "fill_color": "#FEF3C7",
+      "stroke_color": "#F59E0B",
+      "radius_mm": 2
+    },
+    {
+      "type": "text",
+      "x_mm": 6,
+      "y_mm": 33,
+      "width_mm": 52,
+      "height_mm": 5,
+      "template": "Рассрочка на {installment_months} мес.",
+      "font_size": 7,
+      "color": "#92400E",
+      "align": "left"
+    },
+    {
+      "type": "text",
+      "x_mm": 6,
+      "y_mm": 38,
+      "width_mm": 52,
+      "height_mm": 7,
+      "template": "{installment_monthly} {currency_symbol}/мес",
+      "font_size": 12,
+      "color": "#111827",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "type": "text",
+      "x_mm": 4,
+      "y_mm": 49,
+      "width_mm": 56,
+      "height_mm": 6,
+      "template": "С тарифом: {price_with_tariff} {currency_symbol}",
+      "font_size": 8.5,
+      "color": "#652D86",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "type": "text",
+      "x_mm": 4,
+      "y_mm": 55,
+      "width_mm": 56,
+      "height_mm": 5,
+      "template": "Без тарифа: {price_without_tariff} {currency_symbol}",
+      "font_size": 7.5,
+      "color": "#4B5563",
+      "align": "left"
+    },
+    {
+      "type": "text",
+      "x_mm": 4,
+      "y_mm": 61,
+      "width_mm": 56,
+      "height_mm": 5,
+      "template": "{tariff_minutes} мин · {tariff_internet_gb} ГБ",
+      "font_size": 7.5,
+      "color": "#111827",
+      "align": "left"
+    },
+    {
+      "type": "qr",
+      "x_mm": 21,
+      "y_mm": 67,
+      "size_mm": 22,
+      "field": "qr_data"
+    }
+  ]
+}

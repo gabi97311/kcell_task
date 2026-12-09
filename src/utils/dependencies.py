@@ -6,6 +6,15 @@ from fastapi import Cookie, Depends, HTTPException, status
 
 from src.auth.service import AuthService
 from src.core.base import AsyncSessionDep
+from src.price_tags.service import PriceTagService
+from src.product_tariffs.repo import ProductTariffRepo
+from src.product_tariffs.service import ProductTariffService
+from src.products.repo import ProductRepo
+from src.products.service import ProductService
+from src.tariffs.repo import TariffRepo
+from src.tariffs.service import TariffService
+from src.templates.repo import TemplateRepo
+from src.templates.service import TemplateService
 from src.users.model import User, UserRole
 from src.users.repo import UserRepo
 from src.users.service import UserService
@@ -24,6 +33,35 @@ class ServicesContainer:
     @cached_property
     def auth_service(self) -> AuthService:
         return AuthService(self.user)
+
+    @cached_property
+    def tariff(self) -> TariffService:
+        return TariffService(TariffRepo(self.session))
+
+    @cached_property
+    def product(self) -> ProductService:
+        return ProductService(ProductRepo(self.session))
+
+    @cached_property
+    def product_tariff(self) -> ProductTariffService:
+        return ProductTariffService(
+            repo=ProductTariffRepo(self.session),
+            product_service=self.product,
+            tariff_service=self.tariff,
+        )
+
+    @cached_property
+    def template(self) -> TemplateService:
+        return TemplateService(TemplateRepo(self.session))
+
+    @cached_property
+    def price_tag(self) -> PriceTagService:
+        return PriceTagService(
+            template_service=self.template,
+            product_service=self.product,
+            tariff_service=self.tariff,
+            offer_service=self.product_tariff,
+        )
 
 
 ServiceDep = Annotated[ServicesContainer, Depends(ServicesContainer)]

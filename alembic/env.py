@@ -24,6 +24,9 @@ from src.core.config import settings
 
 from src.users.model import User
 from src.tariffs.model import Tariff
+from src.products.model import Product
+from src.product_tariffs.model import ProductTariff
+from src.templates.model import PriceTagTemplate
 
 config.set_main_option("sqlalchemy.url", str(settings.database_url))
 

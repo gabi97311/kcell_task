@@ -22,6 +22,10 @@ os.environ["ADMIN__PASSWORD"] = "AdminPass123!"
 from src.core.base import Base, get_session  # noqa: E402
 from src.core.config import get_settings  # noqa: E402
 from src.main import create_app  # noqa: E402
+from src.product_tariffs.model import ProductTariff  # noqa: E402, F401
+from src.products.model import Product  # noqa: E402, F401
+from src.tariffs.model import Tariff  # noqa: E402, F401
+from src.templates.model import PriceTagTemplate  # noqa: E402, F401
 from src.users.model import User  # noqa: E402, F401
 
 
