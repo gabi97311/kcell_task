@@ -60,6 +60,10 @@ def create_app(
     application.include_router(templates_router)
     application.include_router(price_tags_router)
 
+    @application.get("/health", tags=["Health"])
+    async def health():
+        return {"status": "ok"}
+
     return application
 
 
