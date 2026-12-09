@@ -1,4 +1,4 @@
-# app/core/config.py
+# src/core/config.py
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -9,10 +9,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
-class JWTSettings(BaseModel):
-    secret_key: SecretStr
-    algorithm: str = "HS256"
-    access_token_expire_minutes: int = Field(default=30, gt=0)
+class AuthJWT(BaseModel):
+    private_key_path: Path = BASE_DIR / "certs" / "private_key.pem"
+    public_key_path: Path = BASE_DIR / "certs" / "public_key.pem"
+    algorithm: str = "ES256"
+    access_token_expire_mins: int = Field(default=15, gt=0)
+    refresh_token_expire_days: int = Field(default=30, gt=0)
 
 
 class AdminSeed(BaseModel):
@@ -35,7 +37,7 @@ class Settings(BaseSettings):
     database_url: str  # postgresql+asyncpg://user:pass@host:5432/db
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
-    jwt: JWTSettings
+    jwt: AuthJWT = AuthJWT()
     admin: AdminSeed
     render: RenderSettings = RenderSettings()
 
@@ -55,3 +57,6 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+settings = get_settings()
